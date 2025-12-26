@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Jeje My Queen ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink: #ff4d6d; --romance: #2b0b14; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; background: #000; overflow: hidden; font-family: 'Montserrat', sans-serif; }
+
+        /* LANDING PAGE */
+        #landing {
+            position: fixed; inset: 0; z-index: 1000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: radial-gradient(circle at center, #1a050a 0%, #000 100%);
+            transition: 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .wishes h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #fff; text-shadow: 0 0 20px var(--pink); margin: 0; }
+        .heart-btn { font-size: 90px; cursor: pointer; background: none; border: none; animation: beat 1.2s infinite; filter: drop-shadow(0 0 15px var(--pink)); }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+        /* GALLERY AREA */
+        #gallery { 
+            position: relative; height: 100vh; width: 100vw; display: none;
+            background: radial-gradient(circle at center, var(--romance) 0%, #050102 100%);
+        }
+
+        /* FLASH EFFECT */
+        #flash { position: fixed; inset: 0; background: #fff; opacity: 0; z-index: 2000; pointer-events: none; }
+        .shutter { animation: flashAnim 0.3s ease-out forwards; }
+        @keyframes flashAnim { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+
+        /* POLAROID PORTRAIT */
+        .photo {
+            position: absolute; width: 110px; background: #fff; padding: 7px 7px 30px 7px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.7); opacity: 0; 
+            transform: scale(2.5); transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+            z-index: 10;
+        }
+        .photo img { width: 100%; height: 150px; object-fit: cover; }
+
+        /* MAIN VIDEO */
+        .main-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+            width: 270px; background: #fff; padding: 10px 10px 50px 10px;
+            box-shadow: 0 0 100px rgba(0,0,0,0.9), 0 0 30px var(--pink);
+            opacity: 0; transition: 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 500; border-radius: 4px;
+        }
+        .main-container video { width: 100%; height: 380px; object-fit: cover; }
+        .caption { position: absolute; bottom: 10px; width: 100%; text-align: center; color: #1a1a1a; font-family: 'Dancing Script'; font-size: 1.8rem; left: 0; }
+
+        /* HEART PARTICLES (BACK) */
+        .bg-heart {
+            position: absolute; color: var(--pink); font-size: 18px;
+            animation: fly linear infinite; opacity: 0; z-index: 5;
+            pointer-events: none;
+        }
+        @keyframes fly {
+            0% { transform: translateY(110vh) rotate(0); opacity: 0; }
+            50% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="music" loop preload="auto">
+        <source src="bemybaby.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="flash"></div>
+
+    <div id="landing">
+        <div class="wishes">
+            <h1>For Jeje ❤️</h1>
+            <p style="color: #888; font-size: 0.8rem; margin-top: 10px;">TAP THE HEART</p>
+        </div>
+        <button class="heart-btn" onclick="init()">❤️</button>
+    </div>
+
+    <div id="gallery">
+        <div id="photoContainer"></div>
+
+        <div class="main-container" id="mainBox">
+            <video id="v" playsinline loop muted>
+                <source src="selangwaktu.mp4" type="video/mp4">
+            </video>
+            <div class="caption">HBD Jeje! ✨❤️</div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('photoContainer');
+        
+        // AUTO GENERATE 14 FOTO (Lo ga perlu ngetik siganteng1 sampe 14)
+        for (let i = 1; i <= 14; i++) {
+            const div = document.createElement('div');
+            div.className = 'photo';
+            div.innerHTML = `<img src="siganteng${i}.jpg">`;
+            container.appendChild(div);
+        }
+
+        function init() {
+            document.getElementById('music').play();
+            document.getElementById('landing').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('landing').style.display = 'none';
+                document.getElementById('gallery').style.display = 'block';
+                startScatter();
+            }, 1200);
+        }
+
+        function startScatter() {
+            const p = document.querySelectorAll('.photo');
+            const flash = document.getElementById('flash');
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            p.forEach((photo, i) => {
+                setTimeout(() => {
+                    flash.classList.remove('shutter');
+                    void flash.offsetWidth;
+                    flash.classList.add('shutter');
+
+                    // Posisi disebar 14 foto
+                    const x = (i % 3) * (w / 3) + (Math.random() * 30);
+                    const y = Math.floor(i / 3) * (h / 5) + (Math.random() * 30);
+                    const rot = (Math.random() * 40) - 20;
+
+                    photo.style.left = x + 'px';
+                    photo.style.top = y + 'px';
+                    photo.style.opacity = '1';
+                    photo.style.transform = `scale(1) rotate(${rot}deg)`;
+                }, i * 300);
+            });
+
+            setTimeout(() => {
+                flash.classList.add('shutter');
+                const box = document.getElementById('mainBox');
+                box.style.opacity = '1';
+                box.style.transform = 'translate(-50%, -50%) scale(1) rotate(-1deg)';
+                const vid = document.getElementById('v');
+                vid.muted = false;
+                vid.play();
+            }, p.length * 320);
+        }
+
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.getElementById('gallery').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 400);
+    </script>
+</body>
+</html>
